@@ -1,0 +1,1431 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#102b46">
+
+<title>FINORA LEARN - Platform Pendidikan</title>
+
+<style>
+:root {
+    --primary: #2563eb;
+    --secondary: #0f2742;
+    --background: #f3f6fb;
+    --surface: #ffffff;
+    --text: #172b4d;
+    --muted: #718096;
+    --border: #e5eaf2;
+    --success: #10b981;
+    --radius: 18px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+button, input {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+header {
+    height: 72px;
+    background: white;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 6%;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: 900;
+    color: #1769d2;
+    letter-spacing: -.5px;
+}
+
+.logo span {
+    color: #172b4d;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.header-label {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.profile {
+    width: 39px;
+    height: 39px;
+    border-radius: 50%;
+    background: #e5efff;
+    display: grid;
+    place-items: center;
+    font-weight: bold;
+    color: var(--primary);
+}
+
+.hero {
+    padding: 55px 6%;
+    background: linear-gradient(120deg, #102b46, #174c7a);
+    color: white;
+}
+
+.hero-inner {
+    max-width: 1150px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 30px;
+}
+
+.hero-text {
+    max-width: 650px;
+}
+
+.hero-label {
+    display: inline-block;
+    background: #ffffff20;
+    border: 1px solid #ffffff35;
+    padding: 8px 13px;
+    border-radius: 30px;
+    font-size: 12px;
+    margin-bottom: 18px;
+}
+
+.hero h1 {
+    font-size: clamp(30px, 5vw, 48px);
+    line-height: 1.2;
+    margin-bottom: 16px;
+}
+
+.hero h1 span {
+    color: #61e6c0;
+}
+
+.hero p {
+    color: #d3e3f4;
+    line-height: 1.8;
+    max-width: 580px;
+}
+
+.hero-illustration {
+    font-size: 105px;
+    background: #ffffff16;
+    border-radius: 35px;
+    padding: 25px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 35px 6%;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.section-heading h2 {
+    font-size: 23px;
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+.level-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.level-card {
+    background: white;
+    border: 2px solid transparent;
+    border-radius: var(--radius);
+    padding: 25px;
+    cursor: pointer;
+    transition: .25s;
+    box-shadow: 0 5px 20px #102b4609;
+}
+
+.level-card:hover {
+    transform: translateY(-5px);
+}
+
+.level-card.active {
+    border-color: var(--primary);
+    box-shadow: 0 8px 25px #2563eb20;
+}
+
+.level-icon {
+    width: 65px;
+    height: 65px;
+    border-radius: 18px;
+    display: grid;
+    place-items: center;
+    font-size: 34px;
+    margin-bottom: 17px;
+}
+
+.sd .level-icon {
+    background: #fff0bb;
+}
+
+.smp .level-icon {
+    background: #e1efff;
+}
+
+.smk .level-icon {
+    background: #d9f8ed;
+}
+
+.level-card h3 {
+    font-size: 22px;
+    margin-bottom: 8px;
+}
+
+.level-card p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.level-tag {
+    display: inline-block;
+    margin-top: 17px;
+    padding: 7px 12px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: bold;
+    background: #eff4ff;
+    color: var(--primary);
+}
+
+.panel {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 25px;
+    margin-bottom: 22px;
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.stat {
+    background: #f5f8fd;
+    padding: 19px;
+    border-radius: 14px;
+}
+
+.stat-icon {
+    font-size: 24px;
+    margin-bottom: 9px;
+}
+
+.stat h3 {
+    font-size: 25px;
+    color: var(--primary);
+}
+
+.stat p {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 5px;
+}
+
+.toolbar {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.search {
+    flex: 1;
+    padding: 14px 16px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    outline: none;
+}
+
+.search:focus {
+    border-color: var(--primary);
+}
+
+.subject-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 13px;
+    margin-bottom: 30px;
+}
+
+.subject {
+    background: white;
+    border: 1px solid var(--border);
+    padding: 17px 12px;
+    border-radius: 13px;
+    text-align: center;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.subject:hover,
+.subject.active {
+    border-color: var(--primary);
+    background: #eff6ff;
+}
+
+.subject-icon {
+    font-size: 28px;
+    margin-bottom: 9px;
+}
+
+.subject strong {
+    display: block;
+    font-size: 13px;
+}
+
+.class-selector {
+    display: flex;
+    gap: 9px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.class-btn {
+    border: 1px solid var(--border);
+    background: white;
+    padding: 10px 17px;
+    border-radius: 9px;
+    color: var(--text);
+}
+
+.class-btn.active {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+}
+
+.course-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.course {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    overflow: hidden;
+    transition: .2s;
+}
+
+.course:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px #102b4610;
+}
+
+.course-banner {
+    height: 125px;
+    display: grid;
+    place-items: center;
+    font-size: 53px;
+    background: linear-gradient(135deg, #e2edff, #f0f6ff);
+}
+
+.course-body {
+    padding: 19px;
+}
+
+.course-category {
+    color: var(--primary);
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+.course h3 {
+    font-size: 17px;
+    margin: 9px 0;
+}
+
+.course p {
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--muted);
+    min-height: 42px;
+}
+
+.course-meta {
+    display: flex;
+    justify-content: space-between;
+    color: var(--muted);
+    font-size: 11px;
+    margin: 15px 0;
+}
+
+.course button,
+.main-btn {
+    width: 100%;
+    border: none;
+    padding: 12px;
+    background: var(--primary);
+    color: white;
+    border-radius: 9px;
+    font-weight: bold;
+}
+
+.empty {
+    text-align: center;
+    padding: 35px;
+    color: var(--muted);
+    display: none;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* HALAMAN MATERI */
+
+#lessonPage {
+    max-width: 900px;
+    margin: auto;
+    padding: 35px 6%;
+}
+
+.back-btn {
+    background: #e6efff;
+    color: var(--primary);
+    border: none;
+    padding: 11px 16px;
+    border-radius: 9px;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.lesson-card {
+    background: white;
+    padding: 30px;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    line-height: 1.8;
+}
+
+.lesson-card h1 {
+    margin-bottom: 8px;
+    font-size: 29px;
+}
+
+.lesson-card h2 {
+    margin: 25px 0 12px;
+}
+
+.lesson-card p {
+    color: #52647a;
+    margin: 12px 0;
+}
+
+.lesson-card ul {
+    padding-left: 23px;
+    color: #52647a;
+}
+
+.lesson-card li {
+    margin-bottom: 9px;
+}
+
+.info-box {
+    background: #eff6ff;
+    border-left: 4px solid var(--primary);
+    padding: 17px;
+    margin: 20px 0;
+    border-radius: 8px;
+}
+
+.lesson-actions {
+    margin-top: 25px;
+}
+
+.quiz-option {
+    display: block;
+    width: 100%;
+    background: #f4f7fb;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 13px;
+    text-align: left;
+    margin: 10px 0;
+}
+
+.quiz-option:hover {
+    border-color: var(--primary);
+}
+
+.quiz-option.selected {
+    border-color: var(--primary);
+    background: #eaf2ff;
+}
+
+.result {
+    margin-top: 20px;
+    padding: 15px;
+    background: #e9f9f1;
+    color: #087b4d;
+    border-radius: 10px;
+}
+
+footer {
+    background: #102b46;
+    color: #c4d5e8;
+    text-align: center;
+    padding: 30px 15px;
+    line-height: 1.9;
+    font-size: 13px;
+}
+
+footer strong {
+    color: #61e6c0;
+    font-size: 17px;
+}
+
+@media(max-width:850px) {
+    .course-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .subject-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media(max-width:600px) {
+    header {
+        padding: 0 5%;
+    }
+
+    .hero {
+        padding: 40px 5%;
+    }
+
+    .hero-inner {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .hero-illustration {
+        font-size: 65px;
+        padding: 15px;
+    }
+
+    .container {
+        padding: 28px 5%;
+    }
+
+    .level-grid,
+    .course-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .subject-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .panel {
+        padding: 18px;
+    }
+
+    .lesson-card {
+        padding: 20px;
+    }
+
+    .header-label {
+        display: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">FINORA <span>LEARN</span></div>
+
+    <div class="header-right">
+        <span class="header-label">Platform Pendidikan Digital</span>
+        <div class="profile">F</div>
+    </div>
+</header>
+
+<section class="hero" id="hero">
+    <div class="hero-inner">
+
+        <div class="hero-text">
+            <div class="hero-label">🎓 BELAJAR • BERLATIH • BERPRESTASI</div>
+
+            <h1>
+                Masa Depan Dimulai<br>
+                dari <span>Belajar Hari Ini.</span>
+            </h1>
+
+            <p>
+                FINORA LEARN membantu siswa SD, SMP, dan SMK
+                belajar melalui materi terstruktur, latihan,
+                evaluasi, dan pengalaman pembelajaran digital.
+            </p>
+        </div>
+
+        <div class="hero-illustration">📚</div>
+
+    </div>
+</section>
+
+<main id="homePage">
+
+<section class="container">
+
+    <div class="section-heading">
+        <div>
+            <h2>Pilih Jenjang Pendidikan</h2>
+            <p>Pilih jenjang untuk membuka ruang belajar kamu.</p>
+        </div>
+    </div>
+
+    <div class="level-grid">
+
+        <div class="level-card sd" onclick="selectLevel('SD')">
+            <div class="level-icon">🧸</div>
+            <h3>Sekolah Dasar</h3>
+            <p>
+                Belajar dengan cara menyenangkan melalui
+                materi sederhana, gambar, dan latihan interaktif.
+            </p>
+            <span class="level-tag">KELAS 1 – 6</span>
+        </div>
+
+        <div class="level-card smp" onclick="selectLevel('SMP')">
+            <div class="level-icon">📘</div>
+            <h3>SMP / MTs</h3>
+            <p>
+                Kembangkan pengetahuan, kemampuan berpikir,
+                pemahaman konsep, dan kreativitas.
+            </p>
+            <span class="level-tag">KELAS 7 – 9</span>
+        </div>
+
+        <div class="level-card smk" onclick="selectLevel('SMK')">
+            <div class="level-icon">💻</div>
+            <h3>SMK</h3>
+            <p>
+                Tingkatkan kompetensi keahlian melalui
+                pembelajaran teori dan praktik kejuruan.
+            </p>
+            <span class="level-tag">KELAS 10 – 12</span>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="container hidden" id="studentArea">
+
+    <div class="section-heading">
+        <div>
+            <h2 id="levelTitle">Ruang Belajar</h2>
+            <p id="levelDescription">Selamat datang di ruang belajar.</p>
+        </div>
+    </div>
+
+    <div class="panel">
+        <h3 style="margin-bottom:17px;">📊 Ringkasan Pembelajaran</h3>
+
+        <div class="dashboard-grid">
+
+            <div class="stat">
+                <div class="stat-icon">📚</div>
+                <h3 id="totalMaterial">0</h3>
+                <p>Jumlah Materi</p>
+            </div>
+
+            <div class="stat">
+                <div class="stat-icon">✅</div>
+                <h3 id="finishedMaterial">0</h3>
+                <p>Materi Selesai</p>
+            </div>
+
+            <div class="stat">
+                <div class="stat-icon">⭐</div>
+                <h3 id="averageProgress">0%</h3>
+                <p>Progres Belajar</p>
+            </div>
+
+        </div>
+    </div>
+
+    <h2 style="margin-bottom:17px;">Pilih Kelas</h2>
+    <div class="class-selector" id="classSelector"></div>
+
+    <h2 style="margin-bottom:17px;">Mata Pelajaran</h2>
+    <div class="subject-grid" id="subjectGrid"></div>
+
+    <div class="section-heading">
+        <div>
+            <h2>Materi Pembelajaran</h2>
+            <p>Pilih materi untuk mulai belajar.</p>
+        </div>
+    </div>
+
+    <input
+        type="search"
+        id="searchInput"
+        class="search"
+        placeholder="🔎 Cari materi atau mata pelajaran..."
+        oninput="renderCourses()"
+        style="width:100%;margin-bottom:20px;"
+    >
+
+    <div class="course-grid" id="courseGrid"></div>
+
+    <div class="empty" id="emptyMessage">
+        Belum ada materi yang sesuai dengan pencarian.
+    </div>
+
+</section>
+
+</main>
+
+<section id="lessonPage" class="hidden">
+
+    <button class="back-btn" onclick="backHome()">
+        ← Kembali ke Ruang Belajar
+    </button>
+
+    <div class="lesson-card" id="lessonContent"></div>
+
+</section>
+
+<footer>
+    <strong>FINORA LEARN</strong><br>
+    Platform Pendidikan Digital FINORATECH<br>
+    Belajar Hari Ini, Raih Masa Depan.<br>
+    © 2026 FINORATECH. All Rights Reserved.
+</footer>
+
+<script>
+
+/* =================================
+   DATA JENJANG PENDIDIKAN
+================================= */
+
+const education = {
+
+    SD: {
+        title: "Ruang Belajar SD 🧸",
+        description: "Ayo belajar sambil bermain dan menemukan hal baru!",
+        classes: ["Kelas 1","Kelas 2","Kelas 3","Kelas 4","Kelas 5","Kelas 6"],
+        subjects: [
+            ["Bahasa Indonesia","📖"],
+            ["Matematika","🔢"],
+            ["IPAS","🌱"],
+            ["Pendidikan Pancasila","🇮🇩"],
+            ["Bahasa Inggris","🔤"],
+            ["Seni Budaya","🎨"],
+            ["PJOK","⚽"],
+            ["Pendidikan Agama","🕌"]
+        ]
+    },
+
+    SMP: {
+        title: "Ruang Belajar SMP 📘",
+        description: "Kembangkan kemampuan dan perluas pengetahuanmu!",
+        classes: ["Kelas 7","Kelas 8","Kelas 9"],
+        subjects: [
+            ["Bahasa Indonesia","📖"],
+            ["Matematika","📐"],
+            ["IPA","🔬"],
+            ["IPS","🌍"],
+            ["Bahasa Inggris","🔤"],
+            ["Pendidikan Pancasila","🇮🇩"],
+            ["Informatika","💻"],
+            ["Seni Budaya","🎨"],
+            ["PJOK","⚽"],
+            ["Pendidikan Agama","🕌"]
+        ]
+    },
+
+    SMK: {
+        title: "Ruang Belajar SMK 💻",
+        description: "Bangun keterampilan, kompetensi, dan kesiapan kerja!",
+        classes: ["Kelas 10","Kelas 11","Kelas 12"],
+        subjects: [
+            ["Bahasa Indonesia","📖"],
+            ["Matematika","📐"],
+            ["Bahasa Inggris","🔤"],
+            ["Informatika","💻"],
+            ["Projek Kreatif dan Kewirausahaan","💼"],
+            ["Dasar-Dasar Kejuruan","🛠️"],
+            ["Pendidikan Pancasila","🇮🇩"],
+            ["Pendidikan Agama","🕌"]
+        ]
+    }
+
+};
+
+
+/* =================================
+   DATA MATERI CONTOH
+================================= */
+
+const materials = [
+
+{
+    id: "sd1",
+    level: "SD",
+    subject: "Matematika",
+    class: "Kelas 1",
+    icon: "🔢",
+    title: "Mengenal Angka 1 sampai 10",
+    description: "Belajar mengenal angka dan menghitung benda.",
+    content: `
+        <h2>Halo, Teman Belajar! 👋</h2>
+
+        <p>Hari ini kita akan belajar mengenal angka 1 sampai 10.</p>
+
+        <div class="info-box">
+            Angka digunakan untuk menghitung jumlah benda.
+        </div>
+
+        <h2>Mari Mengenal Angka</h2>
+
+        <p>1 = Satu 🍎</p>
+        <p>2 = Dua 🍎🍎</p>
+        <p>3 = Tiga 🍎🍎🍎</p>
+        <p>4 = Empat</p>
+        <p>5 = Lima</p>
+        <p>6 = Enam</p>
+        <p>7 = Tujuh</p>
+        <p>8 = Delapan</p>
+        <p>9 = Sembilan</p>
+        <p>10 = Sepuluh</p>
+
+        <h2>Kesimpulan</h2>
+        <p>Angka membantu kita menghitung jumlah benda
+        di sekitar kita.</p>
+    `,
+    quiz: {
+        question: "Berapa hasil dari 2 + 3?",
+        options: ["4","5","6","7"],
+        answer: 1
+    }
+},
+
+{
+    id: "sd2",
+    level: "SD",
+    subject: "IPAS",
+    class: "Kelas 4",
+    icon: "🌱",
+    title: "Mengenal Bagian Tumbuhan",
+    description: "Pelajari akar, batang, daun, bunga, dan buah.",
+    content: `
+        <h2>Bagian-Bagian Tumbuhan 🌱</h2>
+
+        <p>Tumbuhan merupakan makhluk hidup yang
+        memiliki bagian-bagian dengan fungsi berbeda.</p>
+
+        <h2>Bagian Utama Tumbuhan</h2>
+
+        <ul>
+            <li><b>Akar:</b> membantu tumbuhan menyerap air
+            dan zat hara dari tanah.</li>
+            <li><b>Batang:</b> menopang tumbuhan dan
+            membantu mengangkut air.</li>
+            <li><b>Daun:</b> menjadi tempat utama fotosintesis.</li>
+            <li><b>Bunga:</b> berperan dalam perkembangbiakan.</li>
+            <li><b>Buah:</b> dapat melindungi biji.</li>
+        </ul>
+
+        <div class="info-box">
+            Tumbuhan memiliki bagian-bagian yang saling
+            bekerja sama agar dapat hidup dan tumbuh.
+        </div>
+    `,
+    quiz: {
+        question: "Bagian tumbuhan yang menyerap air dari tanah adalah?",
+        options: ["Daun","Bunga","Akar","Buah"],
+        answer: 2
+    }
+},
+
+{
+    id: "smp1",
+    level: "SMP",
+    subject: "IPA",
+    class: "Kelas 7",
+    icon: "🔬",
+    title: "Pengenalan Ekosistem",
+    description: "Memahami hubungan makhluk hidup dengan lingkungan.",
+    content: `
+        <h2>Apa Itu Ekosistem?</h2>
+
+        <p>Ekosistem merupakan hubungan timbal balik
+        antara makhluk hidup dengan lingkungan tempat hidupnya.</p>
+
+        <h2>Komponen Ekosistem</h2>
+
+        <ul>
+            <li><b>Biotik:</b> manusia, hewan, tumbuhan,
+            dan mikroorganisme.</li>
+            <li><b>Abiotik:</b> air, tanah, udara,
+            cahaya matahari, dan suhu.</li>
+        </ul>
+
+        <h2>Contoh Ekosistem</h2>
+
+        <p>Hutan, sungai, laut, sawah, dan danau.</p>
+
+        <div class="info-box">
+            Setiap komponen ekosistem saling berinteraksi
+            dan memiliki peran dalam keseimbangan lingkungan.
+        </div>
+    `,
+    quiz: {
+        question: "Manakah yang termasuk komponen abiotik?",
+        options: ["Pohon","Burung","Air","Ikan"],
+        answer: 2
+    }
+},
+
+{
+    id: "smp2",
+    level: "SMP",
+    subject: "Matematika",
+    class: "Kelas 7",
+    icon: "📐",
+    title: "Pengenalan Bilangan Bulat",
+    description: "Memahami bilangan positif, negatif, dan nol.",
+    content: `
+        <h2>Bilangan Bulat</h2>
+
+        <p>Bilangan bulat terdiri dari bilangan negatif,
+        nol, dan bilangan positif.</p>
+
+        <h2>Contoh</h2>
+
+        <ul>
+            <li>Bilangan negatif: -1, -2, -3.</li>
+            <li>Nol: 0.</li>
+            <li>Bilangan positif: 1, 2, 3.</li>
+        </ul>
+
+        <h2>Operasi Penjumlahan</h2>
+
+        <p>Contoh: 5 + (-2) = 3.</p>
+
+        <div class="info-box">
+            Pada garis bilangan, bilangan positif berada
+            di sebelah kanan nol dan bilangan negatif
+            berada di sebelah kiri nol.
+        </div>
+    `,
+    quiz: {
+        question: "Berapakah hasil 7 + (-3)?",
+        options: ["3","4","5","10"],
+        answer: 1
+    }
+},
+
+{
+    id: "smk1",
+    level: "SMK",
+    subject: "Informatika",
+    class: "Kelas 10",
+    icon: "💻",
+    title: "Dasar Pemrograman",
+    description: "Mengenal algoritma, variabel, dan logika program.",
+    content: `
+        <h2>Pengenalan Pemrograman</h2>
+
+        <p>Pemrograman adalah proses membuat instruksi
+        yang dapat dijalankan oleh komputer.</p>
+
+        <h2>Apa Itu Algoritma?</h2>
+
+        <p>Algoritma merupakan urutan langkah logis
+        untuk menyelesaikan suatu masalah.</p>
+
+        <h2>Konsep Dasar</h2>
+
+        <ul>
+            <li><b>Variabel:</b> tempat menyimpan data.</li>
+            <li><b>Input:</b> data yang dimasukkan.</li>
+            <li><b>Proses:</b> pengolahan data.</li>
+            <li><b>Output:</b> hasil pengolahan.</li>
+            <li><b>Logika:</b> aturan pengambilan keputusan.</li>
+        </ul>
+
+        <div class="info-box">
+            Pemrograman membutuhkan pemikiran logis,
+            ketelitian, dan latihan secara konsisten.
+        </div>
+    `,
+    quiz: {
+        question: "Apa fungsi variabel dalam pemrograman?",
+        options: [
+            "Menghapus komputer",
+            "Menyimpan data",
+            "Mematikan program",
+            "Mengganti perangkat keras"
+        ],
+        answer: 1
+    }
+},
+
+{
+    id: "smk2",
+    level: "SMK",
+    subject: "Projek Kreatif dan Kewirausahaan",
+    class: "Kelas 10",
+    icon: "💼",
+    title: "Dasar Kewirausahaan",
+    description: "Mengenal peluang usaha dan perencanaan bisnis.",
+    content: `
+        <h2>Apa Itu Kewirausahaan?</h2>
+
+        <p>Kewirausahaan merupakan proses menciptakan,
+        mengembangkan, dan mengelola usaha dengan
+        memanfaatkan peluang yang tersedia.</p>
+
+        <h2>Langkah Memulai Usaha</h2>
+
+        <ul>
+            <li>Menemukan masalah atau kebutuhan pelanggan.</li>
+            <li>Mencari ide produk atau jasa.</li>
+            <li>Melakukan riset pasar.</li>
+            <li>Membuat perencanaan usaha.</li>
+            <li>Menghitung modal dan biaya.</li>
+            <li>Melakukan evaluasi usaha.</li>
+        </ul>
+
+        <div class="info-box">
+            Usaha yang baik dimulai dengan memahami
+            kebutuhan calon pelanggan.
+        </div>
+    `,
+    quiz: {
+        question: "Apa langkah awal dalam membuat usaha?",
+        options: [
+            "Mengabaikan pelanggan",
+            "Menemukan peluang usaha",
+            "Menghabiskan modal",
+            "Menentukan keuntungan tanpa perencanaan"
+        ],
+        answer: 1
+    }
+}
+
+];
+
+
+/* =================================
+   SISTEM APLIKASI
+================================= */
+
+let currentLevel = "";
+let currentClass = "";
+let currentSubject = "Semua";
+let currentMaterial = null;
+
+let completed = JSON.parse(
+    localStorage.getItem("finoraLearnCompleted") || "[]"
+);
+
+function selectLevel(level) {
+
+    currentLevel = level;
+    currentClass = education[level].classes[0];
+    currentSubject = "Semua";
+
+    document.getElementById("homePage").classList.remove("hidden");
+    document.getElementById("studentArea").classList.remove("hidden");
+    document.getElementById("lessonPage").classList.add("hidden");
+
+    document.getElementById("levelTitle").innerText =
+        education[level].title;
+
+    document.getElementById("levelDescription").innerText =
+        education[level].description;
+
+    document.getElementById("hero").scrollIntoView();
+
+    renderClasses();
+    renderSubjects();
+    renderCourses();
+    updateDashboard();
+
+    document.getElementById("studentArea").scrollIntoView({
+        behavior: "smooth"
+    });
+
+}
+
+function renderClasses() {
+
+    const box = document.getElementById("classSelector");
+
+    box.innerHTML = "";
+
+    education[currentLevel].classes.forEach(cls => {
+
+        const btn = document.createElement("button");
+
+        btn.className =
+            "class-btn" + (currentClass === cls ? " active" : "");
+
+        btn.textContent = cls;
+
+        btn.onclick = () => {
+            currentClass = cls;
+            renderClasses();
+            renderCourses();
+        };
+
+        box.appendChild(btn);
+
+    });
+
+}
+
+function renderSubjects() {
+
+    const box = document.getElementById("subjectGrid");
+
+    box.innerHTML = "";
+
+    const all = document.createElement("div");
+
+    all.className = "subject active";
+
+    all.innerHTML = `
+        <div class="subject-icon">📚</div>
+        <strong>Semua Mapel</strong>
+    `;
+
+    all.onclick = () => chooseSubject("Semua", all);
+
+    box.appendChild(all);
+
+    education[currentLevel].subjects.forEach(item => {
+
+        const subject = document.createElement("div");
+
+        subject.className = "subject";
+
+        subject.innerHTML = `
+            <div class="subject-icon">${item[1]}</div>
+            <strong>${item[0]}</strong>
+        `;
+
+        subject.onclick = () => chooseSubject(item[0], subject);
+
+        box.appendChild(subject);
+
+    });
+
+}
+
+function chooseSubject(name, element) {
+
+    currentSubject = name;
+
+    document.querySelectorAll(".subject").forEach(item => {
+        item.classList.remove("active");
+    });
+
+    element.classList.add("active");
+
+    renderCourses();
+
+}
+
+function renderCourses() {
+
+    const grid = document.getElementById("courseGrid");
+
+    const search = document.getElementById("searchInput")
+        .value.toLowerCase();
+
+    grid.innerHTML = "";
+
+    const filtered = materials.filter(item => {
+
+        return item.level === currentLevel &&
+            item.class === currentClass &&
+            (currentSubject === "Semua" ||
+             item.subject === currentSubject) &&
+            (
+                item.title.toLowerCase().includes(search) ||
+                item.subject.toLowerCase().includes(search)
+            );
+
+    });
+
+    document.getElementById("emptyMessage").style.display =
+        filtered.length ? "none" : "block";
+
+    filtered.forEach(item => {
+
+        const done = completed.includes(item.id);
+
+        const card = document.createElement("div");
+
+        card.className = "course";
+
+        card.innerHTML = `
+            <div class="course-banner">${item.icon}</div>
+
+            <div class="course-body">
+
+                <span class="course-category">${item.subject}</span>
+
+                <h3>${item.title}</h3>
+
+                <p>${item.description}</p>
+
+                <div class="course-meta">
+                    <span>${item.class}</span>
+                    <span>${done ? "✓ Selesai" : "📖 Belum dipelajari"}</span>
+                </div>
+
+                <button onclick="openMaterial('${item.id}')">
+                    ${done ? "Pelajari Lagi" : "Mulai Belajar"}
+                </button>
+
+            </div>
+        `;
+
+        grid.appendChild(card);
+
+    });
+
+    updateDashboard();
+
+}
+
+function openMaterial(id) {
+
+    currentMaterial = materials.find(item => item.id === id);
+
+    if (!currentMaterial) return;
+
+    document.getElementById("homePage").classList.add("hidden");
+    document.getElementById("hero").classList.add("hidden");
+    document.getElementById("lessonPage").classList.remove("hidden");
+
+    showMaterial();
+
+    window.scrollTo(0, 0);
+
+}
+
+function showMaterial() {
+
+    document.getElementById("lessonContent").innerHTML = `
+
+        <span style="color:var(--primary);font-weight:bold">
+            ${currentMaterial.level} • ${currentMaterial.class}
+        </span>
+
+        <h1>${currentMaterial.title}</h1>
+
+        <p>${currentMaterial.description}</p>
+
+        <hr style="border:0;border-top:1px solid var(--border);margin:20px 0">
+
+        ${currentMaterial.content}
+
+        <div class="lesson-actions">
+            <button class="main-btn" onclick="showQuiz()">
+                Kerjakan Latihan Soal →
+            </button>
+        </div>
+
+    `;
+
+}
+
+function showQuiz() {
+
+    const quiz = currentMaterial.quiz;
+
+    let options = "";
+
+    quiz.options.forEach((option, index) => {
+
+        options += `
+            <button class="quiz-option"
+                onclick="checkAnswer(${index},this)">
+                ${String.fromCharCode(65 + index)}. ${option}
+            </button>
+        `;
+
+    });
+
+    document.getElementById("lessonContent").innerHTML = `
+
+        <h1>📝 Latihan Pembelajaran</h1>
+
+        <p>Jawablah pertanyaan berikut dengan benar.</p>
+
+        <h2>${quiz.question}</h2>
+
+        <div id="quizOptions">
+            ${options}
+        </div>
+
+        <div id="quizResult"></div>
+
+    `;
+
+}
+
+function checkAnswer(selected, button) {
+
+    const result = document.getElementById("quizResult");
+
+    const options = document.querySelectorAll(".quiz-option");
+
+    options.forEach(option => {
+        option.disabled = true;
+    });
+
+    if (selected === currentMaterial.quiz.answer) {
+
+        if (!completed.includes(currentMaterial.id)) {
+
+            completed.push(currentMaterial.id);
+
+            localStorage.setItem(
+                "finoraLearnCompleted",
+                JSON.stringify(completed)
+            );
+
+        }
+
+        result.innerHTML = `
+            <div class="result">
+                🎉 Hebat! Jawaban kamu benar.
+                <br><br>
+                Materi berhasil diselesaikan.
+                <br><br>
+                <button class="main-btn" onclick="backHome()">
+                    Kembali ke Ruang Belajar
+                </button>
+            </div>
+        `;
+
+    } else {
+
+        button.classList.add("selected");
+
+        result.innerHTML = `
+            <div class="result"
+                style="background:#fff1f0;color:#b42318">
+                Jawaban belum tepat.
+                Silakan pelajari kembali materi sebelum mencoba lagi.
+                <br><br>
+                <button class="main-btn" onclick="showQuiz()">
+                    Coba Lagi
+                </button>
+            </div>
+        `;
+
+    }
+
+    updateDashboard();
+
+}
+
+function backHome() {
+
+    document.getElementById("lessonPage").classList.add("hidden");
+    document.getElementById("homePage").classList.remove("hidden");
+    document.getElementById("hero").classList.remove("hidden");
+
+    renderCourses();
+
+    document.getElementById("studentArea").scrollIntoView({
+        behavior: "smooth"
+    });
+
+}
+
+function updateDashboard() {
+
+    const total = materials.filter(item =>
+        item.level === currentLevel &&
+        item.class === currentClass
+    );
+
+    const finished = total.filter(item =>
+        completed.includes(item.id)
+    );
+
+    const progress = total.length
+        ? Math.round(finished.length / total.length * 100)
+        : 0;
+
+    document.getElementById("totalMaterial").innerText =
+        total.length;
+
+    document.getElementById("finishedMaterial").innerText =
+        finished.length;
+
+    document.getElementById("averageProgress").innerText =
+        progress + "%";
+
+}
+
+</script>
+
+</body>
+</html>
